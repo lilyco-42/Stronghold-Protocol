@@ -2219,5 +2219,10 @@
   "删除这台浏览器里、当前服务器版本已经用不到的导入素材；仍在使用的会保留。": "Delete the imported assets in this browser that this server's current version no longer uses; the ones still in use stay.",
   "已清理 {n} 个旧版本文件。": "Cleared {n} old-version files.",
   "没有需要清理的旧版本文件。": "No old-version files to clear.",
-  "读不到服务器的素材清单，没有删除任何文件。": "Could not read the server's asset lists; nothing was deleted."
+  "读不到服务器的素材清单，没有删除任何文件。": "Could not read the server's asset lists; nothing was deleted.",
+  "自愿保存本机匿名胜局（仅本局）": "Voluntarily save anonymous winning-game decisions (this game)",
+  "仅记录本机操作和局面；胜局完成后保存到此设备，可手动导出。不上传游戏服务器，不收集聊天、昵称或令牌。": "Only actions and game state on this device. Complete wins are stored locally and can be exported. No game-server upload, player names, chat or tokens.",
+  "导出胜局训练数据": "Export winning-game training data",
+  "已导出 {n} 局匿名胜局数据": "Exported {n} anonymous winning games",
+  "尚无匿名胜局数据": "No winning-game data saved yet"
 }
