@@ -1,0 +1,74 @@
+/* public/css/release-notes.css — the 更新公告 dialog and its reopen button (GitHub #5). */
+
+.release-notes__button {
+  position: fixed;
+  z-index: calc(var(--z-hud, 40) + 1);
+  right: max(0.2rem, env(safe-area-inset-right));
+  bottom: max(0.2rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  min-height: 0.78rem;
+  padding: 0.14rem 0.26rem;
+  border: 1px solid var(--line, #3f5c57);
+  border-radius: 0.16rem;
+  background: rgba(10, 22, 22, 0.86);
+  color: var(--ink, #c3d8d0);
+  font: 600 0.26rem/1.2 var(--font-ui, inherit);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.release-notes__button:hover,
+.release-notes__button:focus-visible {
+  border-color: var(--mint, #8cd8b8);
+  color: var(--mint, #8cd8b8);
+  outline: none;
+}
+.release-notes__button-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--mint, #8cd8b8);
+  color: #081412;
+  font-weight: 800;
+}
+@media (max-width: 720px) {
+  .release-notes__button-text { display: none; }
+}
+
+.modal__box.release-notes {
+  width: min(10.8rem, 94vw);
+  max-height: 84vh;
+}
+.release-notes__body {
+  max-height: 58vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  text-align: left;
+}
+.release-notes__body p,
+.release-notes__body li {
+  font: 0.28rem/1.65 var(--font-ui, inherit);
+  color: var(--ink, #c3d8d0);
+}
+.release-notes__body ul {
+  margin: 0.1rem 0 0;
+  padding-left: 0.42rem;
+}
+.release-notes__body section + section {
+  margin-top: 0.28rem;
+  padding-top: 0.22rem;
+  border-top: 1px solid var(--line, #3f5c57);
+}
+.release-notes__lead {
+  margin: 0 0 0.22rem;
+  color: var(--mint, #8cd8b8) !important;
+}
+.release-notes__supports {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.3rem;
+}

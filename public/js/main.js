@@ -54,6 +54,7 @@ import { installDeviceSupport } from './ui/device.js';
 import { registerImportedAssetWorker } from './assetCache.js';
 import { LoadoutHost } from './screens/loadout.js';
 import { StatsHost } from './screens/stats.js';
+import { ReleaseNotesHost } from './ui/releaseNotes.js';
 import { installRehearsal } from './battle/rehearsal.js';
 import { recordResult, installStatsRecorder } from './ui/stats.js';
 import { winningRecorder } from './ui/winningRecorder.js';
@@ -342,6 +343,7 @@ function App() {
     <${GuideHost} />
     <${LoadoutHost} />
     <${StatsHost} />
+    <${ReleaseNotesHost} />
   </div>`;
 }
 
