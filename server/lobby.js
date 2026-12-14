@@ -164,6 +164,7 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import { DIFFICULTIES, ERR, MAX_SEATS, MAX_SPECTATORS, ROOM_CODE_LEN, modeIdFor } from '../shared/constants.js';
 import { checkLoadout, checkLoadoutOps, cultivationCharIds, checkNotOwned, checkDiyPicks, charPotentialChanges, checkSkinSelection, operatorCharIds } from '../shared/protocol.js';
+import { checkSupports } from '../shared/supports.js';
 import { encode, isDroppable, isErrCode, sendRaw, sendSession } from './net.js';
 import { getData as defaultGetData, lookup } from './data.js';
 import { Match as DefaultMatch } from './match/Match.js';
@@ -347,6 +348,8 @@ export class Room {
       inMatch: !!this.match,
       seats: this.seats.map((s) => (s
         ? { seat: s.seat, playerId: s.playerId, name: s.name, isBot: s.isBot, ready: s.ready, connected: s.connected && !s.left,
+          // GitHub #1: the four 外援 slots are public (a display-only choice); the match freezes them at its start.
+          ...(s.supports ? { supports: s.supports } : {}),
           // a room with gameplay plugins (header "Gameplay plugins"): has this player's page loaded and checked its content?
           ...(this.modded && !s.isBot ? { content: s.content || 'loading' } : {}) }
         : null)),
@@ -652,6 +655,7 @@ export class Lobby {
       case 'room.skins': return this.skins(session, msg);
       case 'room.ownership': return this.ownership(session, msg);
       case 'room.diy': return this.diy(session, msg);
+      case 'room.supports': return this.supports(session, msg);
       case 'room.skins': return this.skins(session, msg);
       case 'room.spectate': return this.spectate(session, msg);
       case 'room.removeSpectator': return this.removeSpectator(session, msg);
@@ -1230,6 +1234,24 @@ export class Lobby {
   }
 
   /**
+   * room.supports (GitHub #1): revalidate the four 外援 slots against data/supports.json — a forged frame cannot add an
+   * unready or duplicate operator. Stored on the session and the seat for the next match; a running match keeps what
+   * it started with ("已保存，下一局生效").
+   */
+  supports(session, { picks }) {
+    const room = this.roomOf(session);
+    const res = checkSupports(picks, this.dataFor(room)?.supports);
+    if (!res || !('ok' in res)) return fail(ERR.BAD_MSG, res && res.detail);
+    const kept = Object.freeze([...res.picks]);
+    session.supports = kept;
+    if (!room) return OK;
+    const seat = room.seatOf(session.playerId);
+    if (seat) seat.supports = kept;
+    if (room.match && seat) return fail(ERR.ROOM_STARTED, 'stored for the next match');
+    return OK;
+  }
+
+  /**
    * room.skins (docs/SKINS.md): store the appearances this player chose for their operators, on the session and the
    * seat, and hand them to a running match.
    *
@@ -1373,6 +1395,7 @@ export class Lobby {
         notOwned: own ? own.notOwned : null,
         // 0.2.0 自选编队: the human's checked DIY picks (bots field no 自选 piece [ASSUMED])
         diy: own ? own.diy : null,
+        supports: own ? own.supports : null,
         // 干员皮肤 (docs/SKINS.md): the appearances the human wears, keyed by operator charId (bots always default)
         skins: own ? own.skins : null,
       };
@@ -1699,6 +1722,7 @@ export class Lobby {
       skins: session.skins || null,
       notOwned: session.notOwned || null,
       diy: session.diy || null,
+      supports: session.supports || null,
       // 干员皮肤 (docs/SKINS.md): the appearances this player wears, keyed by operator charId (PUBLIC: the match
       // publishes them to teammates)
       skins: session.skins || null,

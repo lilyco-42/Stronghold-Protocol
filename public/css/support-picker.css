@@ -1,0 +1,42 @@
+/* public/css/support-picker.css — 自选外援 slots (GitHub #1). */
+.support-picker__button {
+  position: fixed;
+  z-index: calc(var(--z-hud, 40) + 1);
+  left: max(0.2rem, env(safe-area-inset-left));
+  bottom: max(0.2rem, env(safe-area-inset-bottom));
+  min-height: 0.78rem;
+  padding: 0.14rem 0.26rem;
+  border: 1px solid var(--line, #3f5c57);
+  border-radius: 0.16rem;
+  background: rgba(10, 22, 22, 0.86);
+  color: var(--ink, #c3d8d0);
+  font: 600 0.26rem/1.2 var(--font-ui, inherit);
+  cursor: pointer;
+}
+.support-picker__button:hover { border-color: var(--mint, #8cd8b8); color: var(--mint, #8cd8b8); }
+.modal__box.support-picker { width: min(11rem, 94vw); }
+.support-picker__body { max-height: 62vh; overflow: auto; text-align: left; }
+.support-picker__lead { font: 0.26rem/1.5 var(--font-ui, inherit); color: var(--ink, #c3d8d0); margin: 0 0 0.2rem; }
+.support-picker__slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.12rem; }
+.support-picker__slot {
+  display: grid; gap: 0.08rem; padding: 0.16rem; min-width: 0;
+  border: 1px solid var(--line, #3f5c57); border-radius: 0.12rem;
+  background: rgba(0, 0, 0, 0.2); color: var(--ink, #c3d8d0);
+  font: 0.26rem/1.2 var(--font-ui, inherit); text-align: left; cursor: pointer;
+}
+.support-picker__slot.is-active { border-color: var(--mint, #8cd8b8); }
+.support-picker__slot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.support-picker__list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1rem;
+  margin-top: 0.24rem; padding-top: 0.2rem; border-top: 1px solid var(--line, #3f5c57);
+}
+.support-picker__option {
+  display: flex; justify-content: space-between; gap: 0.16rem; min-width: 0;
+  padding: 0.12rem 0.18rem; border: 1px solid transparent; border-radius: 0.1rem;
+  background: rgba(255, 255, 255, 0.03); color: var(--ink, #c3d8d0);
+  font: 0.26rem/1.3 var(--font-ui, inherit); text-align: left; cursor: pointer;
+}
+.support-picker__option:hover { border-color: var(--line, #3f5c57); }
+.support-picker__option.is-picked { color: var(--mint, #8cd8b8); }
+.support-picker__name { font-weight: 700; }
+.support-picker__bonds { opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

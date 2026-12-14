@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from '../../vendor/hooks.module.js';
 import { DIFFICULTIES, DIFFICULTY_NAMES, DIFFICULTY_COLORS, ROOM_CODE_LEN, MAX_SEATS, MAX_SPECTATORS, modeIdFor, ERR } from '../../../shared/constants.js';
 import { html, confirmDialog, Button, Icon, MicroLabel, Panel, TextField, PingPill, AvatarFrame, Tooltip, Spinner, DifficultyIcon, doctorNo } from '../ui/components.js';
 import { toast, toastError } from '../ui/toasts.js';
+import { flushSupports } from '../ui/supportPicker.js';
 import { GuideButton } from '../ui/guide.js';
 import { openStats } from './stats.js';
 import { SweepReport } from './sweep.js';
@@ -295,15 +296,15 @@ export function LobbyScreen() {
       if (alive.current) setBusy(null);
     }
   };
-  const create = () => run('create', () => net.request('room.create', {
+  const create = () => run('create', async () => { await flushSupports(); await net.request('room.create', {
     mode: roomMode, difficulty, ...(testMode && asTest ? { test: true } : {}),
-  }));
+  }); });
   const join = (c = code) => {
     // `onClick=${join}` hands the click EVENT as the first argument, and a default parameter only applies to
     // `undefined` — codeArg keeps an event target out of the key and falls back to the input field
     const k = codeArg(c, code);
     if (!k) { toast(t('同盟密钥为 {ROOM_CODE_LEN} 位字母或数字', { ROOM_CODE_LEN }), 'warn'); return; }
-    run('join', () => joinKnown('room.join', k));
+    run('join', async () => { await flushSupports(); await joinKnown('room.join', k); });
   };
   // a spectator seat: no player seat taken, nothing to do but watch (also a match already running)
   const spectate = (c = code) => {

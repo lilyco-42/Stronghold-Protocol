@@ -58,6 +58,7 @@ import { installRehearsal } from './battle/rehearsal.js';
 import { recordResult, installStatsRecorder } from './ui/stats.js';
 import { winningRecorder } from './ui/winningRecorder.js';
 import { installLoadoutSync, installOwnershipSync, installDiySync, installSkinsSync } from './ui/loadoutSync.js';
+import { SupportButton, installSupportsSync, flushSupports } from './ui/supportPicker.js';
 import { startBuildGuard } from './ui/buildGuard.js';
 import { initLang, useLang, tickerText } from './ui/lang.js';
 import { t, N_, translateWire } from '../../shared/i18n.js';
@@ -118,6 +119,7 @@ function schedulePendingJoin() {
     }
     joinInFlight = true;
     try {
+      await flushSupports();
       await joinKnown('room.join', code);
     } catch (err) {
       toastError(err);
@@ -342,6 +344,7 @@ function App() {
     <${GuideHost} />
     <${LoadoutHost} />
     <${StatsHost} />
+    <${SupportButton} />
   </div>`;
 }
 
@@ -404,6 +407,7 @@ async function boot() {
   installLoadoutSync({ net });
   installOwnershipSync({ net });
   installDiySync({ net });
+  installSupportsSync();
   // 干员皮肤 (docs/SKINS.md): keeps the server's copy of this browser's chosen appearances current (room.skins), from
   // ui/skins.js' own store — its 皮肤 section is rendered by screens/loadout.js.
   installSkinsSync({ net });

@@ -182,7 +182,7 @@ export function healthUrl(wsUrl = defaultWsUrl(), loc = globalThis.location) {
  * room.ownership` → 0, v0.2.0 → 11). They belong to the 干员调配 tabs' sync, whose state line would otherwise read
  * 「同步失败」 on every server older than the client and be read as a bad connection.
  */
-export const VERB_MIN_APP = Object.freeze({ 'room.spectate': '0.1.3', 'room.kick': '0.1.3', 'room.removeSpectator': '0.1.3', 'room.ownership': '0.2.0', 'room.diy': '0.2.0' });
+export const VERB_MIN_APP = Object.freeze({ 'room.spectate': '0.1.3', 'room.kick': '0.1.3', 'room.removeSpectator': '0.1.3', 'room.ownership': '0.2.0', 'room.diy': '0.2.0', 'room.supports': '0.3.2' });
 
 /** @param {string} a @param {string} b @returns {boolean} whether dotted version `a` is at least `b` */
 export function versionAtLeast(a, b) {

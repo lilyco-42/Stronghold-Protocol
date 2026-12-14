@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "tiers": [
+  5,
+  5,
+  6,
+  6
+ ],
+ "operators": {
+  "char_003_kalts": {
+   "charId": "char_003_kalts",
+   "name": "凯尔希",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_010_chen": {
+   "charId": "char_010_chen",
+   "name": "陈",
+   "bonds": [
+    "yanShip"
+   ],
+   "ready": true
+  },
+  "char_017_huang": {
+   "charId": "char_017_huang",
+   "name": "煌",
+   "bonds": [
+    "yanShip",
+    "victoriaShip"
+   ],
+   "ready": true
+  },
+  "char_112_siege": {
+   "charId": "char_112_siege",
+   "name": "推进之王",
+   "bonds": [
+    "victoriaShip"
+   ],
+   "ready": true
+  },
+  "char_113_cqbw": {
+   "charId": "char_113_cqbw",
+   "name": "W",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_134_ifrit": {
+   "charId": "char_134_ifrit",
+   "name": "伊芙利特",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_147_shining": {
+   "charId": "char_147_shining",
+   "name": "闪灵",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_179_cgbird": {
+   "charId": "char_179_cgbird",
+   "name": "夜莺",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_180_amgoat": {
+   "charId": "char_180_amgoat",
+   "name": "艾雅法拉",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_188_helage": {
+   "charId": "char_188_helage",
+   "name": "赫拉格",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_197_poca": {
+   "charId": "char_197_poca",
+   "name": "早露",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_225_haak": {
+   "charId": "char_225_haak",
+   "name": "阿",
+   "bonds": [
+    "yanShip"
+   ],
+   "ready": true
+  },
+  "char_248_mgllan": {
+   "charId": "char_248_mgllan",
+   "name": "麦哲伦",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_250_phatom": {
+   "charId": "char_250_phatom",
+   "name": "傀影",
+   "bonds": [
+    "victoriaShip"
+   ],
+   "ready": true
+  },
+  "char_293_thorns": {
+   "charId": "char_293_thorns",
+   "name": "棘刺",
+   "bonds": [
+    "emptyShip"
+   ],
+   "ready": true
+  },
+  "char_300_phenxi": {
+   "charId": "char_300_phenxi",
+   "name": "菲亚梅塔",
+   "bonds": [
+    "lateranoShip"
+   ],
+   "ready": true
+  }
+ }
+}
